@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vax Swap AI</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #10131c;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 25px;
+      background: #1c2230;
+      border-radius: 15px;
+    }
+    h1 { color: #65d6ff; }
+    input {
+      display: block;
+      width: 100%;
+      margin: 15px 0;
+      color: white;
+    }
+    button {
+      padding: 13px 22px;
+      background: #087da8;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    #status { color: #a9dff0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>VAX SWAP AI</h1>
+    <p>AI Full Person Replacement</p>
+
+    <h3>Upload Source Video</h3>
+    <input type="file" id="video" accept="video/*">
+
+    <h3>Upload Replacement Person Photo</h3>
+    <input type="file" id="photo" accept="image/*">
+
+    <button onclick="checkFiles()">Continue</button>
+    <p id="status">Ready for your files.</p>
+  </div>
+
+  <script>
+    function checkFiles() {
+      const video = document.getElementById("video").files[0];
+      const photo = document.getElementById("photo").files[0];
+      const status = document.getElementById("status");
+
+      if (!video || !photo) {
+        status.textContent = "Please select both a video and a photo.";
+        return;
+      }
+
+      status.textContent =
+        "Files selected. Video: " + video.name +
+        " | Photo: " + photo.name +
+        ". Processing is not connected yet.";
+    }
+  </script>
+</body>
+</html>
